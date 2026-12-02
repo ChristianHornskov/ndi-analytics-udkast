@@ -5,7 +5,7 @@
  const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
  const link=(label,path)=>{const a=el('a','',label);a.href=new URL(path,root);return a};
  const paths=[['Afkast','widget/index.html'],['Portefølje','portfolio/index.html'],['Temaer','tech.html']];
- function nav(cls){const n=el('nav',cls);n.setAttribute('aria-label','Porteføljens hovedsider');paths.filter(([label])=>label!=='Afkast').forEach(([label,path])=>{const a=link(label==='Temaer'?'Investeringstemaer':label,path);if(location.pathname.endsWith('/'+path))a.setAttribute('aria-current','page');n.append(a)});return n}
+ function nav(cls){const n=el('nav',cls);n.setAttribute('aria-label','Porteføljens hovedsider');paths.filter(([label])=>label!=='Afkast').forEach(([label,path])=>{const a=link(label,path);if(location.pathname.endsWith('/'+path))a.setAttribute('aria-current','page');n.append(a)});return n}
  if(window!==window.top)document.documentElement.classList.add('ndi-embedded');
  const menu=document.querySelector('.sm-rul');if(menu){
   menu.prepend(nav('mobile-main-links'));
