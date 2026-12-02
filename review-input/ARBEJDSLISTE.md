@@ -75,3 +75,6 @@ Læs SAMLET-LEVERANCE.md før næste handling. Denne fil erstatter ikke tidliger
 
 ## Upstart X-pilot 26.11.2026
 Christian autoriserer kun Upstart og Grokbot som redaktionel godkender. Separat linkkortmodul, ingen X-embeds, ingen åbning af andre selskaber. Under implementering og udgivelseskontrol.
+
+## Navigation 02.12.2026
+Knaptekst forkortet til Temaer, og sidelogo skjult ved indlejring i Wix. Udgivelsen bevarer alle øvrige frontendfiler byte for byte fra b5b58370; tre lokale filer havde alene CRLF/LF-forskelle. Mobil- og desktopkontrol før aktivering.
