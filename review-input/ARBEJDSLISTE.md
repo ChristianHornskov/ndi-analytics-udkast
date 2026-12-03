@@ -84,3 +84,7 @@ Knaptekst forkortet til Temaer, og sidelogo skjult ved indlejring i Wix. Udgivel
 - Release 66b8805a30b6d0752591f70f72d1dbb25fc2298a aktiveret 12.17.48 dansk tid. Kun pilotscriptet ændret blandt 2.330 publicerede filer; øvrige livebytes og begge hosts bevaret.
 - Fem målrettede tests, 56 brede browserkontroller, 13 AI-rejsekontroller, 12 tilgængelighedskontroller og begge Wix-brugerrejser bestået. Begge eksisterende Upstart-opslag verificeret via Wix på mobil/desktop efter aktivering.
 - Privat batch kan ikke læses med de eksisterende identiteter (403); ingen rettighedsændringer. Offentlig import og visning verificeret. Ingen øvrige selskabers X-sektioner åbnet.
+
+## Vicor og arbejdsregel 03.12.2026
+Christian beder om at færdiggøre selskabsside og temaklassifikation uden yderligere rutinegodkendelse. Ved et reelt stoppunkt skal forklaringen angive den konkrete hindring, hvorfor brugerens medvirken kræves, og det anbefalede næste skridt. Kan næste skridt udføres inden for eksisterende autorisation, fortsættes arbejdet.
+Vicor er under implementering og udgivelseskontrol; se VICOR-20261203.md.
