@@ -10,6 +10,8 @@
   const links = document.querySelectorAll('a[href="#upstart-x-pilot"]');
   function hide() { section.hidden = true; links.forEach(a => a.hidden = true); list.replaceChildren(); }
   function fresh(value, age, now) { const t = Date.parse(value); return Number.isFinite(t) && t <= now && now - t <= age; }
+  // Grok decides continued relevance; older posts remain when freshly reviewed.
+  function published(value, now) { const t = Date.parse(value); return Number.isFinite(t) && t <= now; }
   function element(tag, text, cls) { const node = document.createElement(tag); node.textContent = text; if(cls)node.className=cls; return node; }
   let busy = false;
   async function update() {
@@ -23,9 +25,9 @@
       const seen = new Set();
       const posts = company.posts.filter(p => {
         const match = /^https:\/\/x\.com\/([A-Za-z0-9_]+)\/status\/(\d+)$/.exec(p.url || '');
-        if(!match || match[2] !== String(p.post_id) || match[1].toLowerCase() !== String(p.author_handle).replace(/^@/,'').toLowerCase() || match[1].toLowerCase() === 'madsc007' || !fresh(p.published_at,30*day,now) || !fresh(p.checked_at,3*day,now) || typeof p.reason !== 'string' || !p.reason.trim() || seen.has(p.post_id))return false;
+        if(!match || match[2] !== String(p.post_id) || match[1].toLowerCase() !== String(p.author_handle).replace(/^@/,'').toLowerCase() || match[1].toLowerCase() === 'madsc007' || !published(p.published_at,now) || !fresh(p.checked_at,3*day,now) || typeof p.reason !== 'string' || !p.reason.trim() || seen.has(p.post_id))return false;
         seen.add(p.post_id);return true;
-      }).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)).slice(0,3);
+      }).sort((a,b)=>Date.parse(b.published_at)-Date.parse(a.published_at)).slice(0,4);
       if(!posts.length){hide();return;}
       list.replaceChildren();
       posts.forEach(p=>{
