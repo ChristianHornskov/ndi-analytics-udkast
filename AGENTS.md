@@ -18,3 +18,7 @@
 - Bevar stabile punkt-ID'er og alle åbne rækker. En ny statusopsummering må ikke indsnævre scope til det senest redigerede afsnit.
 - Inden complete/final-aflevering skal hvert punkt have afsluttet status med bevis eller eksplicit brugergodkendt fravalg. Afventende valg må ikke blokere uafhængige opgaver.
 - Når et Goal er aktivt, vurder slutmålet mod denne liste. Markér aldrig Goal complete alene fordi en delopgave, commit eller testkørsel lykkedes.
+
+## Stoppunkter (Christians instruktion 03.12.2026)
+- Ved et reelt stoppunkt med uløst arbejde: forklar konkret, hvad der forhindrer fortsættelse, hvorfor Christians medvirken kræves, og hvilket næste skridt du anbefaler.
+- Hvis næste skridt kan udføres inden for eksisterende autorisation, udfør det selv; brug ikke en status eller anbefaling som anledning til at stoppe.
