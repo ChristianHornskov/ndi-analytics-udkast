@@ -99,7 +99,7 @@
     app.querySelectorAll("[data-period]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-period") === per)); });
     bindChart();
   }
-  var selected=0;
+  var selected=window.NDI_FUND.index();
   function renderFund(){
     var fund=window.REVIEW_FUNDS[selected];
     U=fund.u;F=fund;NAVN=fund.id;
@@ -109,7 +109,7 @@
     var heading=app.querySelector('h1'), eyebrow=app.querySelector('.eyebrow');
     if(heading)app.insertBefore(heading,app.firstChild);
     if(eyebrow)app.insertBefore(eyebrow,app.firstChild);
-    app.querySelectorAll('[data-fund]').forEach(function(b){b.addEventListener('click',function(){selected=Number(b.dataset.fund);renderFund();app.querySelector('[data-fund="'+selected+'"]').focus();});});
+    app.querySelectorAll('[data-fund]').forEach(function(b){b.addEventListener('click',function(){selected=Number(b.dataset.fund);window.NDI_FUND.set(window.REVIEW_FUNDS[selected].id.toLowerCase());renderFund();app.querySelector('[data-fund="'+selected+'"]').focus();});});
     app.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',async function(){try{await navigator.clipboard.writeText(b.dataset.copy);app.querySelector('#copy-status').textContent='ISIN kopieret: '+b.dataset.copy;}catch(e){app.querySelector('#copy-status').textContent='Kopiér ISIN manuelt: '+b.dataset.copy;}});});
     app.querySelectorAll('[data-period]').forEach(function(b){b.addEventListener('click',function(){per=b.dataset.period;opdater();});});
     var calendar=app.querySelector('#return-calendar');

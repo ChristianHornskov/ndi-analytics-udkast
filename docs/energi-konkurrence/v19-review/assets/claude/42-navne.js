@@ -3,8 +3,10 @@
   'use strict';
   var N = window.CR42_NAVNE;
   if (!N) return;
+  const session=window.NDI_LIVE;
+  for(const fund of session?.files?.['data.json']?.funds||[])for(const p of fund.positions){const identity=session.identities[p.isin];if(identity?.slug==='anthropic')N[p.name]=['Anthropic','anthropic'];}
   window.CR42_NAVN = function (raa) { var x = N[String(raa || '').trim()]; return x ? x[0] : raa; };
-  var OMRAADER = ['holdings', 'analysis-mobile-holdings', 'highs-content', 'geography-review', 'topmini', 'analysis-dashboard', 'preview-risk-summary'];
+  var OMRAADER = ['holdings', 'analysis-mobile-holdings', 'highs-content', 'geography-review', 'topmini', 'analysis-dashboard', 'preview-risk-summary', 'preview-entries'];
   function ret(rod) {
     var w = document.createTreeWalker(rod, NodeFilter.SHOW_TEXT);
     var n, liste = [];
@@ -14,6 +16,7 @@
       if (!t || !N[t]) return;
       var x = N[t], el = n.parentElement;
       if (!el || el.closest('script,style,option,title')) return;
+      if(t!==x[0])el.setAttribute('title',t);
       if (n.textContent.trim() !== x[0]) n.textContent = n.textContent.replace(t, x[0]);
       if (!x[1] || el.closest('a') || el.closest('button') || el.closest('summary') || el.closest('svg')) return;
       if (!(el.closest('td,th') || el.closest('.analysis-holding-title, .cr1-navn'))) return;

@@ -433,7 +433,7 @@ drawNasdaq=function(){
  const points=comparisonPoints(fund,growthPeriod,source);if(points.length<2){if(note){note.hidden=false;note.textContent='Der er ikke tilstrækkelig historik til at sammenligne den valgte periode.'}setGraphContextNote(false);return;}
  const indexPoints=points.filter(p=>Number.isFinite(p.index));compare=compare&&indexPoints.length>=2;
  const end=points.at(-1),firstDate=Date.parse(points[0].d),lastDate=Date.parse(end.d);
- const mobile=box.clientWidth<600,W=mobile?Math.max(220,box.clientWidth):Math.max(600,Math.round(box.clientWidth)),H=mobile?Math.round(Math.max(230,Math.min(300,box.clientWidth*.78))):Math.round(Math.min(410,Math.max(300,W*.41))),L=mobile?4:68,R=mobile?4:92,T=24,B=44;
+ const mobile=box.clientWidth<600,W=mobile?Math.max(220,box.clientWidth):Math.max(600,Math.round(box.clientWidth)),H=mobile?Math.round(Math.max(230,Math.min(300,box.clientWidth*.78))):Math.round(Math.min(410,Math.max(300,W*.41))),L=mobile?40:68,R=mobile?0:92,T=24,B=44;
  // Keep axes, and therefore the fund curve's geometry, identical when toggled.
  const values=points.flatMap(p=>Number.isFinite(p.index)?[p.fund-100,p.index-100]:[p.fund-100]);
  const {low,high,step}=niceScale([...values,0],false),x=d=>L+(Date.parse(d)-firstDate)/(lastDate-firstDate||1)*(W-L-R),y=v=>T+(high-v)/(high-low||1)*(H-T-B);
@@ -441,7 +441,7 @@ drawNasdaq=function(){
  const dateLabel=d=>ndiDate(d);
  let grid='',axisLabels='';for(let v=low;v<=high+step/100;v+=step){
   grid+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="${Math.abs(v)<1e-8?'#71868d':'#2a3b44'}" stroke-dasharray="${Math.abs(v)<1e-8?'5 5':'0'}" opacity="${mobile&&Math.abs(v)>1e-8?.85:1}"/>`;
-  axisLabels+=`<text class="growth-scale-label" x="${mobile?W-R-2:L-10}" y="${y(v)+5}" text-anchor="end" fill="#b3c6cc" font-size="${mobile?12:14}" ${mobile?'stroke="#13232c" stroke-width="4" stroke-linejoin="round" paint-order="stroke"':''}>${n(v,Number.isInteger(step)?0:1)} %</text>`;
+  axisLabels+=`<text class="growth-scale-label" x="${mobile?L-5:L-10}" y="${y(v)+5}" text-anchor="end" fill="#b3c6cc" font-size="${mobile?12:14}" ${mobile?'stroke="#13232c" stroke-width="4" stroke-linejoin="round" paint-order="stroke"':''}>${n(v,Number.isInteger(step)?0:1)} %</text>`;
  }
  const weekly=mobile&&growthPeriod==='all'&&lastDate-firstDate>366*86400000;
  let plottedPoints=points;

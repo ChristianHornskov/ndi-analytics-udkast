@@ -28,7 +28,7 @@
             var w=Math.max(0,Math.min(q[1],sx-q[0]));if(w>0)g.appendChild(el('rect',{x:q[0],y:y+7,width:w,height:H-14,rx:2,fill:n%2?'#e08a5a':'#d9a400'}));});
           g.appendChild(el('rect',{x:sx-2,y:y-14,width:4,height:H+14,fill:'#4fc79c'}));}
       }
-      taeller.textContent=Math.min(LAG,n+(faerdig?0:1));
+      taeller.textContent=t===0&&!holder?'Udgangspunkt · skiven':faerdig?'Fem lag færdige':'Trin '+(s+1)+' af 4 · lag '+(n+1)+' af '+LAG;
       trin.forEach(function(li,k){var a=!faerdig&&k===s&&(t>0||holder);li.classList.toggle('er-aktiv',a);li.style.setProperty('--p',a?p.toFixed(3):0);});
       var aktivt=trin[s];nu.textContent=faerdig?'Skiven er færdig.':(t>0||holder?'Trin '+(s+1)+' af 4: '+aktivt.querySelector('b').textContent:'Hold knappen nede, eller gå ét trin ad gangen.');
       ring.style.strokeDashoffset=(1-t/TOT)*100;

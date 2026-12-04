@@ -2,7 +2,7 @@
 (function(){
  'use strict';
  const session=window.NDI_LIVE;
- if(session){const f=session.files['data.json'].funds.find(f=>f.id==='pmindi');const date=s=>s.split('-').reverse().join('.');document.querySelectorAll('.up-data-date').forEach(e=>e.textContent='Afkast til '+date(f.performanceAsOf)+' · Beholdning pr. '+date(session.files['data.json'].positionsAsOf));}
+ if(session){const f=session.files['data.json'].funds.find(f=>f.id===window.NDI_FUND.get());const date=s=>s.split('-').reverse().join('.');document.querySelectorAll('.up-data-date').forEach(e=>e.textContent='Afkast til '+date(f.performanceAsOf)+' · Beholdning pr. '+date(session.files['data.json'].positionsAsOf));}
  const d=window.NDI_TAL||window.DAGENS_TAL;if(!d)return;
  document.querySelectorAll('[data-required-data]').forEach(block=>{
   const value=block.dataset.requiredData.split('.').reduce((v,k)=>v?.[k],d);

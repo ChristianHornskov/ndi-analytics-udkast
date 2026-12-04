@@ -1,3 +1,12 @@
+/* A necessary display preference, shared by the graph pages in this tab. */
+(() => {
+  const key='ndi-selected-fund';
+  const valid=id=>id==='pmindi'||id==='pmindiakk';
+  let current='pmindi';
+  try { const saved=sessionStorage.getItem(key);if(valid(saved))current=saved; } catch (_) {}
+  window.NDI_FUND={get:()=>current,set:id=>{if(!valid(id))return;current=id;try{sessionStorage.setItem(key,id)}catch(_){}},index:()=>current==='pmindiakk'?1:0};
+  addEventListener('pageshow',event=>{if(!event.persisted)return;try{const saved=sessionStorage.getItem(key);if(valid(saved)&&saved!==current)location.reload()}catch(_){}});
+})();
 /* Only the site's consent manager may enable optional services in this iframe. */
 (() => {
   'use strict';
@@ -199,8 +208,9 @@
   function adapt(s){
     window.REVIEW_FUNDS=s.files['data.json'].funds.map(f=>({id:f.short,isin:f.isin,kidUrl:f.kidUrl,u:fundView(s,f)}));
     const d=window.DAGENS_TAL;if(!d)return;
-    const fund=s.files['data.json'].funds.find(f=>f.id==='pmindi');
-    if(!fund)throw Error('PMINDI mangler');
+    const fund=s.files['data.json'].funds.find(f=>f.id===window.NDI_FUND.get());
+    if(!fund)throw Error('Den valgte klasse mangler');
+    document.querySelectorAll('.sm-data-s').forEach(e=>{e.textContent=e.textContent.replace('Tallene er fra PMINDI.', 'Tallene er fra '+fund.short+'.')});
     const positions=fund.positions.filter(p=>/^[A-Z]{2}[A-Z0-9]{10}$/.test(p.isin||'')&&Number.isFinite(p.weight)&&p.weight>0);
     // A-F03: "tidligere i fonden" kræver positiv dokumentation, ikke blot et manglende identitetsopslag.
     // Dokumenteret: redaktionens liste over tidligere positioner, eller et selskab, som redaktionen havde som aktuelt,
@@ -219,7 +229,7 @@
       delete d.spacex.sec;
       if(window.NDI_DATA)window.NDI_DATA.regnskab=reports?.chart||null;
       if(reports)d.spacex.sec=reports.sec;
-      const history=(s.holdingsHistory?.funds.pmindi||[]).filter(r=>Number.isFinite(r.weights['US84615Q1031'])).map(r=>({dato:r.date,datoTekst:r.date.split('-').reverse().join('.'),andel:r.weights['US84615Q1031']}));
+      const history=(s.holdingsHistory?.funds[fund.id]||[]).filter(r=>Number.isFinite(r.weights['US84615Q1031'])).map(r=>({dato:r.date,datoTekst:r.date.split('-').reverse().join('.'),andel:r.weights['US84615Q1031']}));
       d.spacex.historik=history;d.spacex.antalMaalinger=history.length;d.spacex.antalMaaneder=new Set(history.map(r=>r.dato.slice(0,7))).size;
       d.spacex.fraDatoTekst=history[0]?.datoTekst||null;
       d.spacex.sidsteRapportDatoTekst=history.at(-1)?.datoTekst||null;
@@ -254,7 +264,7 @@
         const note=document.createElement('p');note.className='lille ndi-status-unknown';note.setAttribute('role','status');note.textContent='Selskabets beholdningsstatus kunne ikke bekræftes i dataudgaven pr. '+day+'. Den opdateres, når identiteten er afstemt.';const head=document.querySelector('.sidehoved');if(head)head.after(note);else(document.querySelector('main')||document.body).prepend(note);
       }
       if(company.status==='aktuel'&&document.querySelector('.cr-stub-status')){
-        const note=document.createElement('p');note.className='lille';note.textContent='Andel af PMINDI: '+fmtA(company.andel)+' % pr. '+day+'.';document.querySelector('.sidehoved')?.after(note);
+        const note=document.createElement('p');note.className='lille';note.textContent='Andel af '+fund.short+': '+fmtA(company.andel)+' % pr. '+day+'.';document.querySelector('.sidehoved')?.after(note);
       }
     }
 
@@ -265,7 +275,7 @@
     window.NDI_COVERAGE={release:s.pointer.release,asOf:date,companies:coverage,pending:coverage.filter(p=>p.missing.length)};
     document.dispatchEvent(new CustomEvent('ndi:coverage',{detail:window.NDI_COVERAGE}));
     if(d.rest.udenTemaAntal&&document.querySelector('.photo-theme-grid')){
-      const note=document.createElement('p');note.className='lille ndi-coverage-note';note.textContent=d.rest.udenTemaAntal+' positioner er endnu ikke fordelt på temaer. De indgår fortsat i positionslisten. ';
+      const note=document.createElement('p');note.className='lille ndi-coverage-note';note.textContent=(d.rest.udenTemaAntal===1?'Én position er endnu ikke fordelt på et tema. Den indgår':'Der er '+d.rest.udenTemaAntal+' positioner, som endnu ikke er fordelt på temaer. De indgår')+' fortsat i positionslisten. ';
       const link=document.createElement('a');link.href=new URL('portfolio/index.html#portfolio',ROOT).href;link.textContent='Se alle positioner';note.append(link);document.querySelector('.photo-theme-grid').after(note);
     }
 

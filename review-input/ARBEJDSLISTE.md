@@ -93,3 +93,7 @@ Vicor er under implementering og udgivelseskontrol; se VICOR-20261203.md.
 - Privat PR #40 merged efter Christians særskilte godkendelse. Én GitHub-kontrol igangsat; slutresultat følges inden afslutning.
 
 - Slutkontrol: GitHub-run 47101514763 afsluttet SUCCESS på main eb5d2fb3. Check, browser, notify og azure-status alle success. Azure-log bekræfter gemt CI-heartbeat kl. 13.10.22 dansk tid. Issue #39 lukket; ingen ny fejlnotifikation nødvendig. Vicor-opgaven afsluttet.
+
+
+## 4. december 2026: graf-UX gemt til mandag
+Arbejdsudgave på codex/graf-ux-20261204. Ingen udgivelse. Syntaks kontrolleret; browserkontrol og klassegennemgang mangler. Se UX-FORTSAET-MANDAG-20261207.md og BESTYRELSESFEEDBACK-20261204.md.

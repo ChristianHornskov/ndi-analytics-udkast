@@ -1,0 +1,30 @@
+.mobile-class-switch,.mobile-all-class-info>summary{display:none}
+.mobile-all-class-info{display:contents}
+@media(max-width:700px){
+ html body #mobile-return-card{background:#13262e;border:1px solid #35535f;border-radius:14px;overflow:hidden;padding:0;margin:12px 0}
+ html body #mobile-return-card #class-options{background:transparent!important;border:0!important;border-radius:0!important;margin:0!important;padding:12px!important}
+ #mobile-return-card #class-summary,#mobile-return-card #preview-reinvest-note{display:none!important}
+ .mobile-class-switch{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+ .mobile-class-switch button{min-height:58px;padding:8px;border:1px solid #54747d;border-radius:8px;background:#0b151b;color:#edf4f5;min-width:0}
+ .mobile-class-switch button[aria-pressed=true]{background:#203f48;border-color:#a4d8df}
+ .mobile-class-switch span{display:block;font-size:12px;margin-top:3px}.mobile-class-switch strong{font-size:15px}
+ .mobile-all-class-info{display:block;font-size:13px;margin-top:10px}.mobile-all-class-info>summary{display:list-item;cursor:pointer}
+ html body #mobile-return-card #headline{display:block!important;background:transparent!important;border:0!important;padding:0!important;margin:12px 14px 18px!important}
+ .mobile-return-period{font-size:13px;color:#b9cdd5;margin-bottom:16px}.mobile-return-totals{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ .mobile-return-totals span{font-size:13px;color:#b9cdd5;display:block}.mobile-return-totals strong{color:#f6ef9f;font-size:34px;display:block;margin:4px 0}.mobile-return-totals small{font-size:12px;color:#b9cdd5}
+ .mobile-return-money{font-size:15px;line-height:1.6;margin:13px 0 3px}.mobile-return-basis{font-size:12px;color:#b9cdd5;margin:0}
+ html body #mobile-return-card .primary-chart{margin:0!important;gap:0!important}
+ html body #mobile-return-card .primary-chart>.panel{background:transparent!important;border:0!important;border-radius:0!important;padding:0 8px 16px!important}
+ #mobile-return-card .primary-chart .panelhead,#mobile-return-card #growth .return-legend{display:none!important}
+ html body #mobile-return-card #growth-controls{margin-top:0!important;display:flex!important;gap:8px!important}
+ .mobile-chart-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;order:1}
+ html body .mobile-chart-toolbar .segmented{flex-wrap:nowrap!important;padding:0!important}
+ html body #mobile-return-card #growth-controls .segmented:before{display:none!important}
+ #mobile-return-card #growth-period-result{order:2!important}
+ #mobile-return-card #growth-controls>.segmented{order:3!important}
+ #mobile-return-card .mobile-all-period.mobile-valid-period #growth-period-result{display:none!important}
+ .mobile-chart-key{display:flex;flex-direction:column;gap:3px;flex-shrink:0;color:#b9cdd5;font-size:12px;line-height:18px}
+ .mobile-chart-key>span{display:flex;align-items:center;gap:8px}.mobile-chart-key svg{display:block;width:18px;height:12px;flex:none}
+ .mobile-chart-key small{font-size:10px;margin-left:26px;line-height:12px}
+ #preview-reinvest-note{display:none!important}
+}
