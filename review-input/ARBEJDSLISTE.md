@@ -97,3 +97,7 @@ Vicor er under implementering og udgivelseskontrol; se VICOR-20261203.md.
 
 ## 4. december 2026: graf-UX gemt til mandag
 Arbejdsudgave på codex/graf-ux-20261204. Ingen udgivelse. Syntaks kontrolleret; browserkontrol og klassegennemgang mangler. Se UX-FORTSAET-MANDAG-20261207.md og BESTYRELSESFEEDBACK-20261204.md.
+
+## 7. december: afsluttet frontendleverance og næste driftstjek
+Godkendt graf-UX, klassefølge, enkelte meningsfulde overskrifter og temasidens informationsafsnit publiceret som 55eff8b2. 13 + 56 + 2 browserkontroller bestået; Wix-temasiden efterkontrolleret. Se UX-KONTROL-20261207.md.
+Næste: efterprøv feed-healths selskabs-/temafund (Vertiv, Schmid Group, Quantum Space) og manglende X-opdatering siden 03.12. Den private korrelationsforklaring afventer gennemsyn før offentlig integration. Bestyrelsesfeedback er fortsat separat.
