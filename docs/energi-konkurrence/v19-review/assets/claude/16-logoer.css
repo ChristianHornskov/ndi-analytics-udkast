@@ -23,3 +23,6 @@ html[data-tema="lys"] body .alle-logo.cr-logo-init{
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--lf) 70%,transparent);
   color:color-mix(in srgb,var(--lf) 55%,#10222a)!important}
 @media(max-width:600px){html body .sidehoved-ikon--logo.cr-logo-init{font-size:16px;border-radius:12px}html body .sidehoved-ikon--logo.sidehoved-ikon--billede{padding:7px!important;border-radius:12px}}
+
+/* Official white wordmarks need contrast in the shared light logo tiles. */
+img[src*="/schmid-group.svg"],img[src*="/quantum-space.svg"]{background:#10232d!important;border-radius:4px;padding:2px;box-sizing:border-box}
