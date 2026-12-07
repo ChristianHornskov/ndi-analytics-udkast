@@ -146,3 +146,4 @@
 .analysis-hero-copy .eyebrow{display:block!important;color:#f6ef9f!important;letter-spacing:0!important}
 #highs-content .highmetrics{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 @media(max-width:700px){#highs-content .highmetrics{grid-template-columns:1fr!important}}
+@media(max-width:700px){html body .portfolio-disclosure .portfolio-summary-repeat{display:none!important}}

@@ -169,6 +169,10 @@
       const summary=document.createElement('summary');summary.textContent=title;
       const body=document.createElement('div');body.className='portfolio-disclosure-body';
       while(node.firstChild)body.append(node.firstChild);
+      // On mobile the summary is the heading. Preserve distinct subheadings.
+      body.querySelectorAll('h2,h3').forEach(heading=>{
+        if(heading.textContent.trim()===title)heading.classList.add('portfolio-summary-repeat');
+      });
       detail.append(summary,body);node.append(detail);
       detail.open=!disclosureMobile.matches;
       summary.addEventListener('click',event=>{if(!disclosureMobile.matches)event.preventDefault();});
