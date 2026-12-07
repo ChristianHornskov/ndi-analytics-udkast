@@ -2,7 +2,7 @@
 let data,world,highData,insights,selected=window.NDI_FUND.index(),sectorFilter='',donut=true;
 const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n=(x,d=1)=>Number(x).toLocaleString('da-DK',{minimumFractionDigits:d,maximumFractionDigits:d});
-const pct=x=>n(x)+' %';
+const pct=x=>n(Number(Number(x).toFixed(10)))+' %';
 const sectorNames={'Technology':'Teknologi','Healthcare':'Sundhed','Industrials':'Industri','Financial Services':'Finans','Consumer Cyclical':'Cyklisk forbrug','Consumer Defensive':'Stabilt forbrug','Communication Services':'Kommunikation','Energy':'Energi','Utilities':'Forsyning','Basic Materials':'Materialer','Real Estate':'Ejendomme'};
 const palette=['#89aeb4','#c7d9bc','#759b8e','#f5ee9e','#527d87','#a5aaa1','#527365','#c1b789','#607284','#77918a','#c3cdc9','#344c58'];
 function metric(label,value,sub=''){return `<div class="metric"><div class="label">${label}</div><div class="value">${value}</div><div class="sub">${sub}</div></div>`}

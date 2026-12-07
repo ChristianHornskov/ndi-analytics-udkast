@@ -2,8 +2,21 @@
 (function(){
  'use strict';
  const session=window.NDI_LIVE;
- if(session){const f=session.files['data.json'].funds.find(f=>f.id===window.NDI_FUND.get());const date=s=>s.split('-').reverse().join('.');document.querySelectorAll('.up-data-date').forEach(e=>e.textContent='Afkast til '+date(f.performanceAsOf)+' · Beholdning pr. '+date(session.files['data.json'].positionsAsOf));}
+ if(session){const f=session.files['data.json'].funds.find(f=>f.id===window.NDI_FUND.get());const date=s=>s.split('-').reverse().join('.');document.querySelectorAll('.up-data-date').forEach(e=>e.textContent=f.short+' · Afkast til '+date(f.performanceAsOf)+' · Beholdning pr. '+date(session.files['data.json'].positionsAsOf));
+ document.querySelectorAll('.topbar-mobil>a.knap').forEach(a=>{a.href=f.id==='pmindiakk'?'https://fundmarket.dk/newdeal-invest-akk-kl-n/':'https://fundmarket.dk/newdeal-invest-kl-n/';a.setAttribute('aria-label','Faktaark (KID) og prospekt for '+f.short+' · åbner i nyt vindue')});}
  const d=window.NDI_TAL||window.DAGENS_TAL;if(!d)return;
+ // Only current-holding captions follow the class. Legal product names and
+ // historical source quotations elsewhere on the page remain unchanged.
+ const fundId=window.NDI_FUND.get();
+ if(fundId==='pmindiakk'){
+  const root=document.querySelector('main');
+  if(root){const walk=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let node;
+   while((node=walk.nextNode())){
+    if(node.parentElement?.closest('script,style,a'))continue;
+    node.textContent=node.textContent.replace(/Andele i PMINDI, den udgave af fonden, der udbetaler udbytte/g,'Andele i PMINDIAKK, den akkumulerende klasse').replace(/Andele i PMINDI\b/g,'Andele i PMINDIAKK').replace(/Andel af PMINDI\b/g,'Andel af PMINDIAKK');
+   }
+  }
+ }
  document.querySelectorAll('[data-required-data]').forEach(block=>{
   const value=block.dataset.requiredData.split('.').reduce((v,k)=>v?.[k],d);
   if(value!=null)return;

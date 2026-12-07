@@ -210,6 +210,7 @@
     const d=window.DAGENS_TAL;if(!d)return;
     const fund=s.files['data.json'].funds.find(f=>f.id===window.NDI_FUND.get());
     if(!fund)throw Error('Den valgte klasse mangler');
+    Object.assign(d.fond,{id:fund.short,navn:fund.legalName,isin:fund.isin,kidUrl:fund.kidUrl});
     document.querySelectorAll('.sm-data-s').forEach(e=>{e.textContent=e.textContent.replace('Tallene er fra PMINDI.', 'Tallene er fra '+fund.short+'.')});
     const positions=fund.positions.filter(p=>/^[A-Z]{2}[A-Z0-9]{10}$/.test(p.isin||'')&&Number.isFinite(p.weight)&&p.weight>0);
     // A-F03: "tidligere i fonden" kræver positiv dokumentation, ikke blot et manglende identitetsopslag.
@@ -398,6 +399,7 @@
       let mediaStarted=false;
       window.NDI_CONSENT.subscribe(consent=>{if(consent.advertising&&!mediaStarted){mediaStarted=true;void loadMedia(queue.filter(n=>optionalMedia(n)&&!skip(n)));}});
     }catch(error){
+      console.error('NDI live initialization failed:', error);
       window.removeEventListener('error',onRendererError);
       loading.remove();
       // Temasider: teksten, tegningerne og kilderne vises fortsat. Kun fondstallene markeres som utilgængelige.

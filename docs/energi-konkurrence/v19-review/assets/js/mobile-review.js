@@ -26,7 +26,7 @@
  if(location.pathname.endsWith('/portfolio/index.html')||document.querySelector('.topbar-mobil')){
   document.body.classList.add('mobile-shared-navigation');if(location.pathname.endsWith('/portfolio/index.html'))document.body.classList.add('mobile-portfolio');const polish=document.querySelector('link[href*="mobile-portfolio-v2.css"]');if(polish)document.head.append(polish);const header=el('header','mobile-portfolio-header');const home=el('a','','NewDeal Invest');home.href='https://www.newdealinvest.dk/';home.target='_top';home.setAttribute('aria-label','NewDeal Invest – til forsiden');if(window===window.top)header.append(home);header.append(nav('mobile-main-links'));document.body.prepend(header);
  }
- document.querySelectorAll('.topbar-mobil>a.knap').forEach(a=>{a.classList.add('mobile-kid-link');a.replaceChildren(document.createTextNode('Faktaark'));a.setAttribute('aria-label','Faktaark (KID) og prospekt · åbner i nyt vindue')});
+ document.querySelectorAll('.topbar-mobil>a.knap').forEach(a=>{a.classList.add('mobile-kid-link');a.replaceChildren(document.createTextNode('Faktaark'));a.setAttribute('aria-label','Faktaark (KID) og prospekt for '+(window.NDI_FUND?.get()==='pmindiakk'?'PMINDIAKK':'PMINDI')+' · åbner i nyt vindue')});
  function fold(node,title){if(!node||node.closest('.mobile-fold'))return;const d=el('details','mobile-fold'),s=el('summary','',title);node.before(d);d.append(s,node);return d}
  document.querySelectorAll('.ftf-bars').forEach(n=>fold(n,'Se alle temaers andele'));
  document.querySelectorAll('.mobile-class-details').forEach(d=>{d.open=!small.matches;small.addEventListener('change',()=>d.open=!small.matches)});

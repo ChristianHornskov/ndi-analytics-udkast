@@ -16,7 +16,9 @@
  html body #mobile-return-card .primary-chart{margin:0!important;gap:0!important}
  html body #mobile-return-card .primary-chart>.panel{background:transparent!important;border:0!important;border-radius:0!important;padding:0 8px 16px!important}
  #mobile-return-card .primary-chart .panelhead,#mobile-return-card #growth .return-legend{display:none!important}
- html body #mobile-return-card #growth-controls{margin-top:0!important;display:flex!important;gap:8px!important}
+ html body #mobile-return-card #growth-controls{margin-top:0!important;display:flex!important;gap:8px!important;order:1!important}
+ html body #mobile-return-card #growth{order:2!important}
+ html body #mobile-return-card #growth .growth-tooltip{order:3;height:auto;min-height:20px!important;margin:4px 0!important}
  .mobile-chart-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;order:1}
  html body .mobile-chart-toolbar .segmented{flex-wrap:nowrap!important;padding:0!important}
  html body #mobile-return-card #growth-controls .segmented:before{display:none!important}

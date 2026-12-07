@@ -25,6 +25,8 @@ def save(tree, path):
     path.write_text(text,encoding='utf-8')
 
 def build():
+    if (DEST/'assets/js/live-session.js').exists():
+        raise RuntimeError('This historical V18 generator must not overwrite the live-data V19 source. Edit docs/energi-konkurrence/v19-review and follow integrations/wix-review/README.md for release packaging.')
     shutil.copytree(SOURCE, DEST, dirs_exist_ok=True)
     shutil.copyfile(Path(__file__).with_name('review.css'), DEST/'assets/css/review.css')
     compile_funds(SOURCE,DEST)

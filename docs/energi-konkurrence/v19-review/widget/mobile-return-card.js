@@ -3,7 +3,13 @@
   const small=matchMedia('(max-width:700px)');
   const slots=new Map();
   function move(node,into){if(!node)return;if(!slots.has(node)){const mark=document.createComment('mobile-layout-slot');node.before(mark);slots.set(node,mark)}into.append(node)}
-  function restore(){for(const [node,mark] of slots){if(mark.parentNode)mark.after(node)}document.getElementById('mobile-return-card')?.remove();}
+  function restore(){
+    for(const [node,mark] of slots){if(mark.parentNode){mark.after(node);mark.remove()}}
+    slots.clear();
+    document.querySelectorAll('.mobile-class-switch,.mobile-all-class-info,.mobile-chart-toolbar').forEach(node=>node.remove());
+    document.getElementById('growth-controls')?.classList.remove('mobile-all-period','mobile-valid-period');
+    document.getElementById('mobile-return-card')?.remove();
+  }
   const date=d=>d.split('-').reverse().join('.');
   const sheet=document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('../assets/css/mobile-return-card.css',document.currentScript.src).href;document.head.append(sheet);
   function compose(){

@@ -100,7 +100,7 @@
       const figure=document.createElement('figure');figure.id='analysis-hero-chart';intro.appendChild(figure);
     }
     const figure=document.getElementById('analysis-hero-chart');
-    const content='<figcaption><span>Totalafkast i DKK · med geninvesteret udbytte — '+new Date(f.performanceAsOf+'T12:00:00').toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric'})+'</span></figcaption>'+returnFigure(f,'hero-return');
+    const content='<figcaption><span>Totalafkast i DKK · '+(f.id==='pmindi'?'med geninvesteret udbytte':'afkastet bliver i fonden')+' — '+new Date(f.performanceAsOf+'T12:00:00').toLocaleDateString('da-DK',{day:'numeric',month:'long',year:'numeric'})+'</span></figcaption>'+returnFigure(f,'hero-return');
     if(!figure.querySelector('.analysis-returns')||figure.dataset.chartKey!==content){figure.innerHTML=content;figure.dataset.chartKey=content;}
     const returns=dashboard.querySelector('.analysis-returns');if(returns){figure.querySelector('.analysis-returns')?.remove();figure.prepend(returns);}
     let panel=document.getElementById('analysis-distributions');

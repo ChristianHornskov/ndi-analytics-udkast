@@ -25,7 +25,7 @@ export const largestCompany=(...args)=>companiesForLayer(...args)[0]||null;
 export function currentJourneyData(){
   const session=window.NDI_LIVE, d=window.DAGENS_TAL;
   const data=session?.files?.['data.json'];
-  const fund=data?.funds?.find(f=>f.id==='pmindi');
+  const fund=data?.funds?.find(f=>f.id===(window.NDI_FUND?.get()||'pmindi'));
   if(!fund||!d)return {p:null,d:null};
   const positioner=fund.positions.map(x=>({isin:x.isin,slug:session.identities[x.isin]?.slug,
     navn:d.selskaber[session.identities[x.isin]?.slug]?.navn||x.name,andel:x.weight}));

@@ -2,11 +2,12 @@
  'use strict';
  const s=window.NDI_LIVE;if(!s)return;
  const slug=location.pathname.split('/').pop().replace(/\.html$/,'');
- const owned=s.files['data.json'].funds.find(f=>f.id==='pmindi').positions.filter(p=>s.identities[p.isin]?.slug===slug&&p.weight>0).sort((a,b)=>b.weight-a.weight);
+ const fund=s.files['data.json'].funds.find(f=>f.id===(window.NDI_FUND?.get()||'pmindi'));if(!fund)return;
+ const owned=fund.positions.filter(p=>s.identities[p.isin]?.slug===slug&&p.weight>0).sort((a,b)=>b.weight-a.weight);
  const identity=owned.length?[owned[0].isin,s.identities[owned[0].isin]]:Object.entries(s.identities).find(([,m])=>m.slug===slug);if(!identity)return;
- const isin=identity[0],fund=s.files['data.json'].funds.find(f=>f.id==='pmindi');
+ const isin=identity[0];
  const p=fund.positions.find(p=>p.isin===isin);
- const rows=s.files['highs.json'].funds.find(f=>f.short==='PMINDI')?.rows||[];
+ const rows=s.files['highs.json'].funds.find(f=>f.short===fund.short)?.rows||[];
  const r=rows.find(r=>r.isin===isin);
  const host=document.getElementById('kurs')||document.getElementById('aktien');if(!host)return;
  const box=document.createElement('section');box.className='ndi-market';box.id='aktiekurs';
