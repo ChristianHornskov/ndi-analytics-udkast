@@ -40,7 +40,7 @@
   requestAnimationFrame(markSection);
   const dashboard=document.createElement('section');dashboard.id='analysis-dashboard';dashboard.className='analysis-dashboard';menu.after(dashboard);
   const bridge=document.createElement('a');bridge.href='../tech.html';bridge.className='analysis-tech-bridge';
-  bridge.innerHTML='<div><span class="eyebrow">FORSTÅ SELSKABERNE BAG TALLENE</span><h2>Teknologi går på tværs af sektorer</h2><p>En chip, et datacenter og elnettet kan ligge i hver sin sektor, men være afhængige af hinanden. Gå på opdagelse i de 12 temaer og se forbindelserne.</p><strong>Gå på opdagelse i tech <span aria-hidden="true">→</span></strong></div><img src="../assets/img/v5-fotos/chips-siliciumwafer.webp" alt="" loading="lazy">';
+  bridge.innerHTML='<div><h2>Teknologi går på tværs af sektorer</h2><p>En chip, et datacenter og elnettet kan ligge i hver sin sektor, men være afhængige af hinanden. Gå på opdagelse i de 12 temaer og se forbindelserne.</p><strong>Gå på opdagelse i tech <span aria-hidden="true">→</span></strong></div><img src="../assets/img/v5-fotos/chips-siliciumwafer.webp" alt="" loading="lazy">';
   function revealHoldings(){
     const heading=document.getElementById('all-holdings-title');
     if(!heading)return;
@@ -58,7 +58,7 @@
     const sectorPanel=box.closest('article');
     sectorPanel.classList.add('sector-standard');
     sectorPanel.querySelector('h2').textContent='Fordeling på sektorer';
-    sectorPanel.querySelector('.eyebrow').textContent='FONDEN EFTER BRANCHE';
+    sectorPanel.querySelector('.eyebrow')?.remove();
     sectorPanel.querySelector('.segmented')?.setAttribute('hidden','');
     let introduction=sectorPanel.querySelector('.sector-introduction');
     if(!introduction){introduction=document.createElement('p');introduction.className='sector-introduction';box.before(introduction);}
@@ -67,7 +67,7 @@
     if(!themes){
       themes=document.createElement('article');themes.id='sector-themes';themes.className='panel sector-themes';sectorPanel.after(themes);
       const links=[['chips','Chips og halvledere'],['energi','Energi og elnet'],['datacenter','Datacentre'],['platforme','Platformsøkonomi'],['fysisk-ai','Robotter og fysisk AI'],['raastoffer','Råstoffer'],['rumfart','Rumfart'],['fintech','Fintech'],['krypto','Krypto'],['software','Software og AI'],['sundhed','Sundhed og biotek'],['kvante','Kvantecomputere']];
-      themes.innerHTML='<span class="eyebrow">VORES BLIK PÅ SELSKABERNE</span><h2>Vores investeringstemaer</h2><p>Vi inddeler også fondens selskaber efter den teknologi, de arbejder med. Det viser forbindelser, som sektorinddelingen ikke får med.</p><div class="sector-theme-links">'+links.map(([id,name])=>'<a href="../temaer/'+id+'.html"><img src="../'+themeImages[id]+'" alt="" loading="lazy"><span class="sector-theme-label"><strong class="sector-theme-weight" data-theme-weight="'+id+'"></strong><span>'+name+'</span></span><span aria-hidden="true">↗</span></a>').join('')+'</div><p class="small muted">Et selskab kan være med i flere investeringstemaer.</p><a class="sector-theme-cta" href="../tech.html">Udforsk investeringstemaerne <span aria-hidden="true">→</span></a>';
+      themes.innerHTML='<h2>Fondens investeringstemaer</h2><p>Vi inddeler også fondens selskaber efter den teknologi, de arbejder med. Det viser forbindelser, som sektorinddelingen ikke får med.</p><div class="sector-theme-links">'+links.map(([id,name])=>'<a href="../temaer/'+id+'.html"><img src="../'+themeImages[id]+'" alt="" loading="lazy"><span class="sector-theme-label"><strong class="sector-theme-weight" data-theme-weight="'+id+'"></strong><span>'+name+'</span></span><span aria-hidden="true">↗</span></a>').join('')+'</div><p class="small muted">Et selskab kan være med i flere investeringstemaer.</p><a class="sector-theme-cta" href="../tech.html">Udforsk investeringstemaerne <span aria-hidden="true">→</span></a>';
     }
     const liveThemes=window.DAGENS_TAL?.temaer||[];
     themes.querySelectorAll('[data-theme-weight]').forEach(el=>{const theme=liveThemes.find(t=>t.id===el.dataset.themeWeight);el.textContent=Number.isFinite(theme?.andel)?pct(theme.andel):'Andel kan ikke hentes';});
@@ -106,7 +106,7 @@
     let panel=document.getElementById('analysis-distributions');
     if(!panel){panel=document.createElement('section');panel.id='analysis-distributions';panel.className='panel analysis-distributions';}
     const table='<table><thead><tr><th>Ex-dato</th><th>Betalingsdato</th><th>Kr. pr. bevis</th></tr></thead><tbody>'+f.dividends.filter(d=>d.status==='confirmed').map(d=>'<tr><td>'+esc(d.exDate)+'</td><td>'+esc(d.paymentDate)+'</td><td>'+n(d.amount,2)+'</td></tr>').join('')+'</tbody></table>';
-    const html=f.id!=='pmindi'?'<span class="eyebrow">KLASSE OG UDLODNINGER</span><h2>Akkumulerende klasse</h2><p>PMINDIAKK udbetaler ikke udbytte. Afkastet bliver i fonden.</p>':'<span class="eyebrow">KLASSE OG UDLODNINGER</span><h2>Udloddende klasse</h2><p>PMINDI udbetaler udbytte. Kurven viser det samlede afkast, hvis udbyttet blev geninvesteret. De gule markører viser ex-datoen og udbyttet pr. bevis.</p><figure>'+returnFigure(f,'distribution-return',true)+'</figure><div class="analysis-distribution-details"><div>'+table+'</div><p>På ex-datoen fragår udlodningen normalt kursen. Det er ikke i sig selv et investeringstab. Kurven regner allerede udbyttet med, så det skal ikke lægges til igen.</p></div>';
+    const html=f.id!=='pmindi'?'<h2>Afkastet bliver i den akkumulerende klasse</h2><p>PMINDIAKK udbetaler ikke udbytte. Afkastet bliver i fonden.</p>':'<h2>Udbytte fra den udloddende klasse</h2><p>PMINDI udbetaler udbytte. Kurven viser det samlede afkast, hvis udbyttet blev geninvesteret. De gule markører viser ex-datoen og udbyttet pr. bevis.</p><figure>'+returnFigure(f,'distribution-return',true)+'</figure><div class="analysis-distribution-details"><div>'+table+'</div><p>På ex-datoen fragår udlodningen normalt kursen. Det er ikke i sig selv et investeringstab. Kurven regner allerede udbyttet med, så det skal ikke lægges til igen.</p></div>';
     if(panel.innerHTML!==html)panel.innerHTML=html;
     const oldClass=[...document.querySelectorAll('#method-content .audit-addition')].find(el=>el.querySelector('h2')?.textContent==='Udloddende klasse'); if(oldClass)oldClass.hidden=true;
     const risk=document.getElementById('risk');if(risk.nextElementSibling!==panel)risk.after(panel);
@@ -118,7 +118,7 @@
     intro.querySelector('.eyebrow').textContent=f.short+' · '+(f.id==='pmindi'?'udloddende':'akkumulerende');
     const longHistory=Date.parse(f.performanceAsOf)-Date.parse(f.inception)>=365.25*86400000;
     const val=(v,percent=true)=>Number.isFinite(v)?(percent?pct(v):n(v,2)):'—';
-    const markup='<div class="analysis-dashboard-title"><span class="eyebrow">OVERBLIK FØR DETALJERNE</span><h2>Hvad har fonden givet, og hvad ejer den?</h2><p>Begynd med afkastet. Se derefter, hvor meget det har svinget, og hvordan pengene er fordelt. Tallene her gælder fonden. Kursændringerne længere nede gælder de enkelte aktier.</p></div><div class="analysis-returns">'+[['Totalafkast siden start',m?.totalReturn,f.id==='pmindi'?'Med geninvesteret udbytte':'Afkastet bliver i fonden'],['Gennemsnitligt årligt afkast',longHistory?m?.cagr:null,longHistory?'Årligt sammensat afkast siden start':'Vises efter ét års historik'],['År til dato',f.reportedYtd,'Fra årets begyndelse']].map(([label,value,note])=>'<div><span>'+label+'</span><strong>'+val(value)+'</strong><small>'+note+'</small></div>').join('')+'</div><div class="analysis-snapshot"><a href="#portfolio"><strong>'+ps.length+'</strong><span>Positioner i fonden</span></a><a href="#portfolio"><strong>'+pct(ps.slice().sort((a,b)=>b.weight-a.weight).slice(0,10).reduce((a,p)=>a+p.weight,0))+'</strong><span>i de ti største positioner</span></a></div>';
+    const markup='<div class="analysis-dashboard-title"><h2>Hvad har fonden givet, og hvad ejer den?</h2><p>Begynd med afkastet. Se derefter, hvor meget det har svinget, og hvordan pengene er fordelt. Tallene her gælder fonden. Kursændringerne længere nede gælder de enkelte aktier.</p></div><div class="analysis-returns">'+[['Totalafkast siden start',m?.totalReturn,f.id==='pmindi'?'Med geninvesteret udbytte':'Afkastet bliver i fonden'],['Gennemsnitligt årligt afkast',longHistory?m?.cagr:null,longHistory?'Årligt sammensat afkast siden start':'Vises efter ét års historik'],['År til dato',f.reportedYtd,'Fra årets begyndelse']].map(([label,value,note])=>'<div><span>'+label+'</span><strong>'+val(value)+'</strong><small>'+note+'</small></div>').join('')+'</div><div class="analysis-snapshot"><a href="#portfolio"><strong>'+ps.length+'</strong><span>Positioner i fonden</span></a><a href="#portfolio"><strong>'+pct(ps.slice().sort((a,b)=>b.weight-a.weight).slice(0,10).reduce((a,p)=>a+p.weight,0))+'</strong><span>i de ti største positioner</span></a></div>';
     if(dashboard.innerHTML!==markup)dashboard.innerHTML=markup;
     function explain(id,text){const host=document.getElementById(id);if(!host)return;let p=host.querySelector('.analysis-guide');if(!p){p=document.createElement('p');p.className='analysis-guide';const h=host.querySelector('h2');if(h)h.after(p);else host.prepend(p);}if(p.textContent!==text)p.textContent=text;}
     explain('method','Aktiernes ugeændring sammenligner slutkursen med den seneste handelsdag på eller før datoen syv kalenderdage tidligere. Kurserne er i aktiens handelsvaluta. For selskaber med kort historik viser tabellen afstanden til den højeste observerede kurs siden den angivne startdato. De tæller ikke med som fulde to år i fordelingen ovenfor.');
@@ -175,11 +175,11 @@
       detail.addEventListener('toggle',()=>{notifyHeight();});
     }
     disclosure(document.getElementById('preview-risk-summary'),'Afkast og risiko i tal');
-    disclosure(document.getElementById('highs'),'Afstand fra toårs top');
+    disclosure(document.getElementById('highs'),'Hvor langt er aktierne fra deres toårs top?');
     disclosure(sectorLayout,'Sektorer og investeringstemaer');
     disclosure(geoPanel,'Hvor ligger selskabernes hovedsæder?');
     disclosure(holdingsPanel,'Se alle aktierne');
-    for(const [id,title] of [['drawdown','Vejen gennem nedturene'],['calendar','Afkastkalender'],['rolling-chart','Afkast over 12 måneder']])disclosure(document.getElementById(id)?.closest('article'),title);
+    for(const [id,title] of [['drawdown','Hvor langt er fonden faldet fra tidligere toppe?'],['calendar','Afkast måned for måned'],['rolling-chart','Afkast over rullende 12 måneder']])disclosure(document.getElementById(id)?.closest('article'),title);
     const calendarPanel=document.getElementById('calendar')?.closest('article');
     calendarPanel?.querySelectorAll('p').forEach(p=>{if(p.textContent.startsWith('Alle tal er i %. Afkast mellem'))p.textContent='Alle tal er i procent og inkluderer geninvesteret udbytte. Stjernen markerer startmåneden eller en måned, der endnu ikke er afsluttet. Tomme felter er perioder uden afkasttal.';});
     const riskSummary=document.querySelector('#preview-risk-summary > details > .portfolio-disclosure-body');
@@ -189,7 +189,7 @@
     if(riskSummary&&audit){audit.textContent='Risikomålene beskriver fondens historiske udsving. De fortæller ikke, hvor store fremtidige fald kan blive.';riskSummary.append(audit);}
     const riskNote=document.querySelector('#risk > .callout'),drawdownBody=document.getElementById('drawdown')?.closest('.portfolio-disclosure-body');if(riskNote)riskNote.remove();
     if(drawdownBody){let note=drawdownBody.querySelector('.drawdown-risk-note');if(!note){note=document.createElement('p');note.className='small muted drawdown-risk-note';note.textContent='Historisk afkast er ikke en retvisende indikator for fremtidigt afkast.';drawdownBody.append(note);}}
-    disclosure(document.getElementById('analysis-distributions'),'Udbytte og samlet afkast');
+    disclosure(document.getElementById('analysis-distributions'),f.id==='pmindiakk'?'Afkastet bliver i den akkumulerende klasse':'Udbytte fra den udloddende klasse');
     disclosure(document.getElementById('method'),'Data og omkostninger');
     // Keep all optional analyses together; the company list is opened on demand.
     if(geoPanel&&sectorLayout)sectorLayout.after(geoPanel);
